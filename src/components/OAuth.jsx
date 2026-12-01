@@ -2,6 +2,7 @@ import React, { Component } from "react";
 import { connect } from "react-redux";
 import { loadContacts, mergeContacts, setToken } from "./../actions";
 import "./OAuth.css";
+import googleApiFetch from "./../googleApiFetch";
 
 const CLIENT_ID = import.meta.env.REACT_APP_CLIENT_ID;
 const GOOGLE_GSI_INIT_KEY = "__prioritacts_google_gsi_init__";
@@ -136,7 +137,7 @@ class OAuth extends Component {
         params.set("syncToken", syncToken);
       }
 
-      const response = await fetch(
+      const response = await googleApiFetch(
         `https://people.googleapis.com/v1/people/me/connections?${params.toString()}`,
         {
           headers: {

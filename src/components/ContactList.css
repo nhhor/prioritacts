@@ -87,7 +87,7 @@
 /* ---------- Search ---------- */
 .searchDiv {
   position: sticky;
-  top: calc(var(--header-h) + 8px);
+  top: calc(var(--header-h) + 3px);
   z-index: 10;
   display: flex;
   align-items: center;

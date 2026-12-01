@@ -9,6 +9,7 @@ import Settings from "./Settings";
 import Footer from "./Footer";
 import OAuth from "./OAuth";
 import Privacy from "./Privacy";
+import ApiSpinner from "./ApiSpinner";
 
 class App extends React.Component {
   simpleAction = (event) => {
@@ -35,6 +36,7 @@ class App extends React.Component {
                 className="appBrandLogo"
               />
               <span>Prioritacts</span>
+              <ApiSpinner />
             </Link>
           </header>
         )}

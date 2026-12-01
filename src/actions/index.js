@@ -1,4 +1,5 @@
 import * as types from "./../constants/ActionTypes";
+import googleApiFetch from "./../googleApiFetch";
 
 export const loadContacts = (items) => ({
   type: types.LOAD_CONTACTS,
@@ -28,7 +29,7 @@ export function fetchNewVisit(id, etag, userDefined, token) {
 
     const params = new URLSearchParams({ updatePersonFields: "userDefined" });
 
-    return fetch(
+    return googleApiFetch(
       `https://people.googleapis.com/v1/${id}:updateContact?${params.toString()}`,
       {
         method: "PATCH",

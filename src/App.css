@@ -20,6 +20,7 @@
 }
 
 .appBrand {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -41,6 +42,37 @@
   object-fit: cover;
   object-position: center top;
   box-shadow: var(--shadow-sm);
+}
+
+/* Spinner sits just right of the brand without shifting its centering. */
+.apiSpinner {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border: 2px solid var(--accent-soft);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 150ms ease, visibility 150ms;
+  animation: apiSpin 0.7s linear infinite;
+}
+.apiSpinner.isLoading {
+  opacity: 1;
+  visibility: visible;
+}
+@keyframes apiSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .apiSpinner {
+    animation-duration: 2s;
+  }
 }
 
 /* ---------- Body ---------- */
