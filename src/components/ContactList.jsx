@@ -21,7 +21,7 @@ function ContactList(props) {
     const timer = setTimeout(() => {
       setDebouncedSearchTerm(searchTerm);
       setIsSearching(false);
-    }, 666);
+    }, 111);
 
     return () => clearTimeout(timer);
   }, [searchTerm]);
@@ -44,7 +44,6 @@ function ContactList(props) {
             role="img"
             aria-label="Prioritacts logo"
           ></div>
-          <p className="welcomeEyebrow">Hello.</p>
           <h1 className="welcomeH1">Welcome to Prioritacts</h1>
           <h3 className="welcomeH3">
             <div className="">Your</div>

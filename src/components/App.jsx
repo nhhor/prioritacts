@@ -26,16 +26,18 @@ class App extends React.Component {
 
     return (
       <div className="App">
-        <header className="appHeader">
-          <Link to="/" className="appBrand">
-            <img
-              src="/PrioritactsSample_ByTailorBrands.png"
-              alt=""
-              className="appBrandLogo"
-            />
-            <span>Prioritacts</span>
-          </Link>
-        </header>
+        {contactList.length > 0 && (
+          <header className="appHeader">
+            <Link to="/" className="appBrand">
+              <img
+                src="/PrioritactsSample_ByTailorBrands.png"
+                alt=""
+                className="appBrandLogo"
+              />
+              <span>Prioritacts</span>
+            </Link>
+          </header>
+        )}
 
         <main className="appBody">
           <Switch>
